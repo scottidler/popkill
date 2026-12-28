@@ -15,3 +15,8 @@ fn writes_a_manifest_for_only_this_extension() {
         serde_json::json!(["popkill@scottidler"])
     );
 }
+
+#[test]
+fn registers_in_the_mozilla_hosts_directory() {
+    assert!(hosts_dir().expect("dir").ends_with(".mozilla/native-messaging-hosts"));
+}

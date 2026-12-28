@@ -63,7 +63,7 @@ tasks:
       cargo fmt --all --check
       echo ""
       echo "=== Linting extension ==="
-      web-ext lint -s extension
+      npx --yes web-ext@10.7.0 lint -s extension
       echo ""
       echo "✅ All checks passed!"
 
