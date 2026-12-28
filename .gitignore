@@ -159,3 +159,8 @@ vite.config.ts.timestamp-*
 # web-ext output
 web-ext-artifacts/
 .amo-upload-uuid
+
+# rust
+/target
+mutants.out*
+/rc

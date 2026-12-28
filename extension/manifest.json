@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "popkill",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Kills invisible click-catcher overlays and closes tabs and windows a page opens without a real click on a link or button.",
   "browser_specific_settings": {
     "gecko": {
@@ -9,7 +9,7 @@
       "data_collection_permissions": { "required": ["none"] }
     }
   },
-  "permissions": ["tabs", "webNavigation", "storage", "downloads", "<all_urls>"],
+  "permissions": ["tabs", "webNavigation", "storage", "nativeMessaging", "<all_urls>"],
   "background": { "scripts": ["lib.js", "background.js"], "persistent": false },
   "content_scripts": [
     {

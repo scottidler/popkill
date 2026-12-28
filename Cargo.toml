@@ -1,0 +1,24 @@
+[package]
+name = "popkill"
+version = "0.1.0"
+edition = "2024"
+authors = ["Scott Idler <scott.idler@gmail.com>"]
+build = "build.rs"
+description = "Native messaging host that logs popkill extension events"
+
+[workspace]
+
+[dependencies]
+serde_json = "1"
+clap = { version = "4.6.10", features = ["derive", "wrap_help"] }
+dirs = "7.0.0"
+env_logger = "0.11.13"
+eyre = "0.6.14"
+log = "0.4.35"
+
+[dev-dependencies]
+# tempfile backs the host and install tests
+tempfile = "3"
+
+[build-dependencies]
+build-version = { git = "https://github.com/tatari-tv/build-version-rs", tag = "v0.1.0", version = "0.1.0" }

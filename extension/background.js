@@ -2,26 +2,18 @@ const intents = new Map();
 const killedByTab = new Map();
 const DECISION_DELAY_MS = 150;
 const LOG_MAX = 300;
-const LOG_FLUSH_MS = 2000;
 const COMMIT_LOG_WINDOW_MS = 5000;
 
 const logReady = browser.storage.local.get('log').then(({ log = [] }) => log);
-let flushTimer = 0;
-
-async function writeLogFile(log) {
-  const url = URL.createObjectURL(new Blob([JSON.stringify(log, null, 1)], { type: 'application/json' }));
-  await browser.downloads.download({ url, filename: 'popkill-log.json', conflictAction: 'overwrite', saveAs: false })
-    .catch((error) => console.debug('popkill log write failed', error));
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-}
 
 async function record(entry) {
+  const stamped = { at: new Date().toISOString(), ...entry };
+  browser.runtime.sendNativeMessage('popkill', stamped)
+    .catch((error) => console.debug('popkill log write failed', error));
   const log = await logReady;
-  log.push({ at: new Date().toISOString(), ...entry });
+  log.push(stamped);
   while (log.length > LOG_MAX) log.shift();
   browser.storage.local.set({ log });
-  clearTimeout(flushTimer);
-  flushTimer = setTimeout(() => writeLogFile(log), LOG_FLUSH_MS);
 }
 
 const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
